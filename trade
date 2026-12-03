@@ -1,0 +1,409 @@
+
+-- DELTA ROBLOX NEON UI V2
+-- Visual interface only
+-- 120 second simulated loading
+
+local TweenService = game:GetService("TweenService")
+local UIS = game:GetService("UserInputService")
+
+local purple = Color3.fromRGB(170, 35, 255)
+local pink = Color3.fromRGB(230, 70, 255)
+local white = Color3.fromRGB(255, 255, 255)
+local red = Color3.fromRGB(255, 55, 75)
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "TRADE SCAM"
+gui.ResetOnSpawn = false
+gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+
+pcall(function()
+    gui.Parent = gethui()
+end)
+
+if not gui.Parent then
+    gui.Parent = game:GetService("CoreGui")
+end
+
+local function corner(obj, radius)
+    local c = Instance.new("UICorner")
+    c.CornerRadius = UDim.new(0, radius)
+    c.Parent = obj
+end
+
+local function tween(obj, time, properties)
+    local t = TweenService:Create(
+        obj,
+        TweenInfo.new(time, Enum.EasingStyle.Quint,
+            Enum.EasingDirection.Out),
+        properties
+    )
+    t:Play()
+    return t
+end
+
+local function make(class, props, parent)
+    local obj = Instance.new(class)
+    for k,v in pairs(props) do
+        obj[k] = v
+    end
+    obj.Parent = parent
+    return obj
+end
+
+-- MAIN WINDOW
+
+local main = make("Frame", {
+    Size = UDim2.fromOffset(0, 0),
+    Position = UDim2.new(0.5, 0, 0.5, 0),
+    AnchorPoint = Vector2.new(0.5, 0.5),
+    BackgroundColor3 = Color3.fromRGB(13, 10, 23),
+    BorderSizePixel = 0
+}, gui)
+
+corner(main, 20)
+
+local outline = make("UIStroke", {
+    Color = purple,
+    Thickness = 2,
+    Transparency = 0.1
+}, main)
+
+local gradient = make("UIGradient", {
+    Color = ColorSequence.new({
+        ColorSequenceKeypoint.new(0,
+            Color3.fromRGB(35, 15, 55)),
+        ColorSequenceKeypoint.new(1,
+            Color3.fromRGB(10, 10, 22))
+    }),
+    Rotation = 45
+}, main)
+
+-- TOP BAR
+
+local header = make("Frame", {
+    Size = UDim2.new(1, -16, 0, 42),
+    Position = UDim2.fromOffset(8, 8),
+    BackgroundColor3 = Color3.fromRGB(30, 17, 48),
+    BorderSizePixel = 0
+}, main)
+
+corner(header, 12)
+
+make("TextLabel", {
+    Size = UDim2.new(1, -45, 1, 0),
+    Position = UDim2.fromOffset(12, 0),
+    BackgroundTransparency = 1,
+    Text = "◈  DELTA ROBLOX",
+    TextColor3 = white,
+    TextSize = 19,
+    Font = Enum.Font.GothamBlack,
+    TextXAlignment = Enum.TextXAlignment.Left
+}, header)
+
+local close = make("TextButton", {
+    Size = UDim2.fromOffset(30, 30),
+    Position = UDim2.new(1, -35, 0, 6),
+    BackgroundColor3 = Color3.fromRGB(75, 25, 95),
+    Text = "×",
+    TextColor3 = white,
+    TextSize = 23,
+    Font = Enum.Font.GothamBold
+}, header)
+
+corner(close, 8)
+
+close.MouseButton1Click:Connect(function()
+    tween(main, 0.25, {
+        Size = UDim2.fromOffset(0, 0)
+    })
+    task.wait(0.3)
+    gui:Destroy()
+end)
+
+-- WARNING
+
+make("TextLabel", {
+    Size = UDim2.new(1, -20, 0, 28),
+    Position = UDim2.fromOffset(10, 57),
+    BackgroundTransparency = 1,
+    Text = "⚠  Not Work In Alt's  ⚠",
+    TextColor3 = pink,
+    TextSize = 15,
+    Font = Enum.Font.GothamBold
+}, main)
+
+-- BYPASS TITLE
+
+local bypass = make("TextLabel", {
+    Size = UDim2.new(1, -20, 0, 43),
+    Position = UDim2.fromOffset(10, 88),
+    BackgroundTransparency = 1,
+    Text = "☠  BYPASS",
+    TextColor3 = purple,
+    TextSize = 30,
+    Font = Enum.Font.GothamBlack
+}, main)
+
+-- LOADING PANEL
+
+local panel = make("Frame", {
+    Size = UDim2.new(1, -24, 0, 78),
+    Position = UDim2.fromOffset(12, 137),
+    BackgroundColor3 = Color3.fromRGB(25, 19, 39),
+    BorderSizePixel = 0
+}, main)
+
+corner(panel, 13)
+
+local panelStroke = make("UIStroke", {
+    Color = purple,
+    Thickness = 1,
+    Transparency = 0.5
+}, panel)
+
+local percent = make("TextLabel", {
+    Size = UDim2.fromOffset(65, 45),
+    Position = UDim2.fromOffset(8, 8),
+    BackgroundTransparency = 1,
+    Text = "0%",
+    TextColor3 = pink,
+    TextSize = 27,
+    Font = Enum.Font.GothamBlack
+}, panel)
+
+local loading = make("TextLabel", {
+    Size = UDim2.new(1, -95, 0, 27),
+    Position = UDim2.fromOffset(78, 7),
+    BackgroundTransparency = 1,
+    Text = "READY",
+    TextColor3 = white,
+    TextSize = 15,
+    Font = Enum.Font.GothamBold,
+    TextXAlignment = Enum.TextXAlignment.Left
+}, panel)
+
+local timeLabel = make("TextLabel", {
+    Size = UDim2.new(1, -95, 0, 20),
+    Position = UDim2.fromOffset(78, 31),
+    BackgroundTransparency = 1,
+    Text = "Waiting...",
+    TextColor3 = Color3.fromRGB(170, 155, 190),
+    TextSize = 12,
+    Font = Enum.Font.Gotham
+}, panel)
+
+local barBG = make("Frame", {
+    Size = UDim2.new(1, -22, 0, 7),
+    Position = UDim2.fromOffset(11, 62),
+    BackgroundColor3 = Color3.fromRGB(55, 40, 70),
+    BorderSizePixel = 0
+}, panel)
+
+corner(barBG, 8)
+
+local bar = make("Frame", {
+    Size = UDim2.new(0, 0, 1, 0),
+    BackgroundColor3 = purple,
+    BorderSizePixel = 0
+}, barBG)
+
+corner(bar, 8)
+
+local barGradient = make("UIGradient", {
+    Color = ColorSequence.new(purple, pink)
+}, bar)
+
+-- BUTTONS
+
+local function createButton(name, x, color)
+    local b = make("TextButton", {
+        Size = UDim2.fromOffset(133, 38),
+        Position = UDim2.fromOffset(x, 230),
+        BackgroundColor3 = color,
+        Text = name,
+        TextColor3 = white,
+        TextSize = 19,
+        Font = Enum.Font.GothamBlack,
+        AutoButtonColor = false
+    }, main)
+
+    corner(b, 12)
+
+    local s = make("UIStroke", {
+        Color = pink,
+        Thickness = 1.5,
+        Transparency = 0.2
+    }, b)
+
+    b.MouseEnter:Connect(function()
+        tween(b, 0.15, {
+            BackgroundColor3 = pink
+        })
+    end)
+
+    b.MouseLeave:Connect(function()
+        tween(b, 0.15, {
+            BackgroundColor3 = color
+        })
+    end)
+
+    return b
+end
+
+local on = createButton("▶  ON", 14,
+    Color3.fromRGB(100, 20, 175))
+
+local off = createButton("■  OFF", 163,
+    Color3.fromRGB(45, 40, 60))
+
+-- ANIMATED NEON GLOW
+
+task.spawn(function()
+    while gui.Parent do
+        tween(outline, 1, {
+            Transparency = 0.55,
+            Color = pink
+        })
+        task.wait(1)
+
+        tween(outline, 1, {
+            Transparency = 0.05,
+            Color = purple
+        })
+        task.wait(1)
+    end
+end)
+
+-- LOADING SYSTEM
+
+local running = false
+local session = 0
+
+on.MouseButton1Click:Connect(function()
+    if running then return end
+
+    running = true
+    session += 1
+    local id = session
+
+    bypass.Text = "☠ BYPASS"
+    bypass.TextColor3 = purple
+    loading.Text = "INITIALIZING..."
+    loading.TextColor3 = white
+    timeLabel.Text = "Please wait..."
+    percent.Text = "0%"
+    bar.Size = UDim2.new(0, 0, 1, 0)
+
+    task.spawn(function()
+        for i = 1, 120 do
+            if not running or session ~= id then
+                return
+            end
+
+            percent.Text = math.floor(i / 120 * 100) .. "%"
+            loading.Text = "LOADING..."
+            timeLabel.Text = "Time remaining: " ..
+                (120 - i) .. "s"
+
+            tween(bar, 0.15, {
+                Size = UDim2.new(i / 120, 0, 1, 0)
+            })
+
+            task.wait(1)
+        end
+
+        if session ~= id then return end
+
+        running = false
+
+        bypass.Text = "⚠ ALT DETECTED"
+        bypass.TextColor3 = red
+
+        loading.Text = "ALT DETECTED"
+        loading.TextColor3 = red
+
+        timeLabel.Text = "Visual simulation complete"
+
+        tween(bar, 0.5, {
+            BackgroundColor3 = red
+        })
+
+        tween(panelStroke, 0.5, {
+            Color = red,
+            Transparency = 0
+        })
+
+        tween(percent, 0.4, {
+            TextColor3 = red
+        })
+    end)
+end)
+
+off.MouseButton1Click:Connect(function()
+    running = false
+    session += 1
+
+    bypass.Text = "☠ BYPASS: OFF"
+    bypass.TextColor3 = red
+
+    loading.Text = "STOPPED"
+    loading.TextColor3 = white
+
+    timeLabel.Text = "Loading cancelled"
+    percent.Text = "0%"
+
+    tween(bar, 0.3, {
+        Size = UDim2.new(0, 0, 1, 0),
+        BackgroundColor3 = purple
+    })
+
+    tween(panelStroke, 0.3, {
+        Color = purple
+    })
+
+    percent.TextColor3 = pink
+end)
+
+-- MOBILE DRAGGING
+
+local dragging = false
+local dragStart
+local startPosition
+
+header.InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.Touch
+    or input.UserInputType == Enum.UserInputType.MouseButton1 then
+        dragging = true
+        dragStart = input.Position
+        startPosition = main.Position
+    end
+end)
+
+UIS.InputChanged:Connect(function(input)
+    if dragging and (
+        input.UserInputType == Enum.UserInputType.Touch
+        or input.UserInputType == Enum.UserInputType.MouseMovement
+    ) then
+        local delta = input.Position - dragStart
+
+        main.Position = UDim2.new(
+            startPosition.X.Scale,
+            startPosition.X.Offset + delta.X,
+            startPosition.Y.Scale,
+            startPosition.Y.Offset + delta.Y
+        )
+    end
+end)
+
+UIS.InputEnded:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.Touch
+    or input.UserInputType == Enum.UserInputType.MouseButton1 then
+        dragging = false
+    end
+end)
+
+-- SMOOTH POPUP ANIMATION
+
+tween(main, 0.65, {
+    Size = UDim2.fromOffset(310, 280)
+})
